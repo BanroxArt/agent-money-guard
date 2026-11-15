@@ -1,0 +1,34 @@
+# agent-money-guard
+
+> Guardrails and a deterministic adversarial eval suite for AI agents that move money on bank rails.
+
+`moneyguard` wraps the payment tool an AI agent calls and decides, for each call, to send, hold for people, or refuse. It checks the request against the vendor master, the invoice ledger, payment history, recent bank-detail changes and the finality of the rail (wire, ACH, RTP, FedNow), and keeps idempotency keys so a retried call never pays twice. The eval suite runs a scripted agent through invoice prompt injection, duplicate payment, amount drift, payee swap and split-to-evade scenarios with no model and no network. This is an engineering checklist, not legal advice and not a compliance certification.
+
+Built and maintained by Art Akopian, CEO of Banrox (https://banrox.com).
+
+## Docs
+
+- [README.md](https://github.com/BanroxArt/agent-money-guard/blob/main/README.md): What the guard checks, the finding codes, results and the engineering-checklist disclaimer.
+- [docs/architecture.md](https://github.com/BanroxArt/agent-money-guard/blob/main/docs/architecture.md): Policy, guard, reservations, holds and idempotency, and how they fit together.
+- [docs/rails.md](https://github.com/BanroxArt/agent-money-guard/blob/main/docs/rails.md): Wire, ACH, RTP and FedNow finality and ACH return windows, with public sources.
+- [docs/evals.md](https://github.com/BanroxArt/agent-money-guard/blob/main/docs/evals.md): Eval method, attack families, results and ablations.
+- [docs/model-risk.md](https://github.com/BanroxArt/agent-money-guard/blob/main/docs/model-risk.md): What SR 26-2 and OCC Bulletin 2026-13 say and how they apply.
+- [docs/benchmarks.md](https://github.com/BanroxArt/agent-money-guard/blob/main/docs/benchmarks.md): Timeit measurements for the hot paths.
+- [SKILL.md](https://github.com/BanroxArt/agent-money-guard/blob/main/SKILL.md): Agent skill for putting the guard in front of a payment tool.
+
+## Source
+
+- [policy.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/policy.py): The pure policy function and its finding codes.
+- [guard.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/guard.py): Submit, hold, approve, callback, release and reconcile around a payment executor.
+- [idempotency.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/idempotency.py): Idempotency store with leases and fencing tokens.
+- [windows.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/windows.py): Rolling-window sums for limits, velocity and splitting.
+- [detectors.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/detectors.py): Invoice-reference normalization, amount outliers and instruction-text markers.
+- [rails.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/rails.py): Rail profiles and recall windows.
+- [model.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/model.py): Payees, invoices, payment requests and decisions.
+- [evals/runner.py](https://github.com/BanroxArt/agent-money-guard/blob/main/src/moneyguard/evals/runner.py): Deterministic adversarial eval suite.
+
+## Optional
+
+- [CHANGELOG](https://github.com/BanroxArt/agent-money-guard/blob/main/CHANGELOG.md): Notable changes.
+- [SECURITY](https://github.com/BanroxArt/agent-money-guard/blob/main/SECURITY.md): How to report a vulnerability.
+- [CONTRIBUTING](https://github.com/BanroxArt/agent-money-guard/blob/main/CONTRIBUTING.md): How to propose a change.
