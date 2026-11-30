@@ -7,6 +7,7 @@ authors:
     given-names: Art
     affiliation: Banrox Inc.
     email: opensource@banrox.com
+    orcid: "https://orcid.org/0009-0005-9105-2459"
 repository-code: https://github.com/BanroxArt/agent-money-guard
 license: MIT
 version: 0.1.0
